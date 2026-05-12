@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Preloader -->
@@ -18,7 +20,8 @@
         <div class="loader-content">
             <i class="fa-solid fa-leaf loader-icon"></i>
             <h2 class="pulse-text" data-lang-en="AgriMind AI" data-lang-hi="एग्रीमाइंड एआई">AgriMind AI</h2>
-            <p data-lang-en="Planting seeds of technology..." data-lang-hi="प्रौद्योगिकी के बीज बोना...">Planting seeds of technology...</p>
+            <p data-lang-en="Planting seeds of technology..." data-lang-hi="प्रौद्योगिकी के बीज बोना...">Planting seeds
+                of technology...</p>
         </div>
     </div>
 
@@ -38,11 +41,49 @@
         </ul>
         <div class="nav-controls">
             <button id="locate-btn" class="lang-btn" title="Detect Location">
-                <i class="fa-solid fa-location-crosshairs"></i> <span class="hide-mobile" data-lang-en="Locate" data-lang-hi="स्थान">Locate</span>
+                <i class="fa-solid fa-location-crosshairs"></i> <span class="hide-mobile" data-lang-en="Locate"
+                    data-lang-hi="स्थान">Locate</span>
             </button>
             <button id="lang-toggle" class="lang-btn">
                 <span class="flag">🇮🇳</span> <span id="current-lang">EN</span>
             </button>
+            <!-- Auth Button -->
+            <div class="auth-nav-wrap">
+                <button id="nav-login-btn" class="btn btn-primary auth-nav-btn"
+                    style="padding: 10px 22px; font-size: 0.95rem;">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span class="hide-mobile">Login</span>
+                </button>
+                <div class="user-avatar-btn" id="user-avatar-btn" style="display:none;">
+                    <div class="avatar-circle" id="avatar-circle">R</div>
+                    <span class="user-display-name hide-mobile" id="user-display-name">Ramesh</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                </div>
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div class="profile-dropdown-header">
+                        <div class="profile-avatar-lg" id="profile-avatar-lg">R</div>
+                        <div style="flex:1;">
+                            <p class="profile-name" id="profile-name-dd">Ramesh Kumar</p>
+                            <p class="profile-email" id="profile-email-dd">ramesh@example.com</p>
+                            <!-- Change photo -->
+                            <label class="change-photo-btn" for="profile-photo-input" title="Change profile photo">
+                                <i class="fa-solid fa-camera"></i> Change Photo
+                            </label>
+                            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
+                        </div>
+                    </div>
+                    <div class="profile-dropdown-divider"></div>
+                    <ul class="profile-menu">
+                        <li><a href="dashboard.html"><i class="fa-solid fa-user-gear"></i> My Dashboard</a></li>
+                        <li><a href="dashboard.html"><i class="fa-solid fa-tractor"></i> My Rentals</a></li>
+                        <li><a href="dashboard.html"><i class="fa-solid fa-store"></i> My Listings</a></li>
+                    </ul>
+                    <div class="profile-dropdown-divider"></div>
+                    <button id="logout-btn" class="profile-logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
             <div class="hamburger">
                 <i class="fa-solid fa-bars"></i>
             </div>
@@ -52,11 +93,21 @@
     <!-- Marquee Ticker (Weather & Prices) -->
     <div class="ticker-wrap">
         <div class="ticker">
-            <div class="ticker__item"><i class="fa-solid fa-cloud-sun"></i> <span id="ticker-weather-1" data-lang-en="Loading weather..." data-lang-hi="मौसम लोड हो रहा है...">Loading weather...</span></div>
-            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-up"></i> <span id="ticker-mandi-1" data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi prices...</span></div>
-            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-down"></i> <span id="ticker-mandi-2" data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi prices...</span></div>
-            <div class="ticker__item"><i class="fa-solid fa-cloud-rain"></i> <span id="ticker-weather-2" data-lang-en="Loading weather..." data-lang-hi="मौसम लोड हो रहा है...">Loading weather...</span></div>
-            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-up"></i> <span id="ticker-mandi-3" data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi prices...</span></div>
+            <div class="ticker__item"><i class="fa-solid fa-cloud-sun"></i> <span id="ticker-weather-1"
+                    data-lang-en="Loading weather..." data-lang-hi="मौसम लोड हो रहा है...">Loading weather...</span>
+            </div>
+            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-up"></i> <span id="ticker-mandi-1"
+                    data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi
+                    prices...</span></div>
+            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-down"></i> <span id="ticker-mandi-2"
+                    data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi
+                    prices...</span></div>
+            <div class="ticker__item"><i class="fa-solid fa-cloud-rain"></i> <span id="ticker-weather-2"
+                    data-lang-en="Loading weather..." data-lang-hi="मौसम लोड हो रहा है...">Loading weather...</span>
+            </div>
+            <div class="ticker__item"><i class="fa-solid fa-arrow-trend-up"></i> <span id="ticker-mandi-3"
+                    data-lang-en="Loading mandi prices..." data-lang-hi="मंडी की कीमतें लोड हो रही हैं...">Loading mandi
+                    prices...</span></div>
         </div>
     </div>
 
@@ -64,13 +115,18 @@
     <header class="hero" id="hero">
         <div class="hero-bg parallax-bg"></div>
         <div class="hero-content fade-up stagger-1">
-            <h1 data-lang-en="The Ultimate Digital Farm Ecosystem" data-lang-hi="अंतिम डिजिटल कृषि पारिस्थितिकी तंत्र">The <span class="highlight">Ultimate</span> Digital Farm Ecosystem</h1>
-            <p class="subtitle fade-up stagger-2" data-lang-en="AI Diagnostics, Direct Marketplaces, Equipment Rentals, and Government Schemes—all in your pocket." data-lang-hi="एआई डायग्नोस्टिक्स, डायरेक्ट मार्केटप्लेस, उपकरण किराये और सरकारी योजनाएं—सब कुछ आपकी जेब में।">
+            <h1 data-lang-en="The Ultimate Digital Farm Ecosystem" data-lang-hi="अंतिम डिजिटल कृषि पारिस्थितिकी तंत्र">
+                The <span class="highlight">Ultimate</span> Digital Farm Ecosystem</h1>
+            <p class="subtitle fade-up stagger-2"
+                data-lang-en="AI Diagnostics, Direct Marketplaces, Equipment Rentals, and Government Schemes—all in your pocket."
+                data-lang-hi="एआई डायग्नोस्टिक्स, डायरेक्ट मार्केटप्लेस, उपकरण किराये और सरकारी योजनाएं—सब कुछ आपकी जेब में।">
                 AI Diagnostics, Direct Marketplaces, Equipment Rentals, and Government Schemes—all in your pocket.
             </p>
             <div class="cta-group fade-up stagger-3">
-                <a href="#ai-doctor" class="btn btn-primary btn-glow"><i class="fa-solid fa-robot"></i> <span data-lang-en="Start AI Scan" data-lang-hi="एआई स्कैन शुरू करें">Start AI Scan</span></a>
-                <a href="#rentals" class="btn btn-secondary"><i class="fa-solid fa-tractor"></i> <span data-lang-en="Rent Equipment" data-lang-hi="उपकरण किराए पर लें">Rent Equipment</span></a>
+                <a href="#ai-doctor" class="btn btn-primary btn-glow"><i class="fa-solid fa-robot"></i> <span
+                        data-lang-en="Start AI Scan" data-lang-hi="एआई स्कैन शुरू करें">Start AI Scan</span></a>
+                <a href="#rentals" class="btn btn-secondary"><i class="fa-solid fa-tractor"></i> <span
+                        data-lang-en="Rent Equipment" data-lang-hi="उपकरण किराए पर लें">Rent Equipment</span></a>
             </div>
         </div>
         <div class="floating-icons">
@@ -83,65 +139,115 @@
     <!-- AI Photo Diagnostics Section -->
     <section class="section ai-doctor" id="ai-doctor">
         <div class="section-header fade-up">
-            <h2 data-lang-en="Community AI Crop Doctor" data-lang-hi="सामुदायिक एआई फसल डॉक्टर">Community AI Crop Doctor</h2>
-            <p data-lang-en="Instant disease detection using your phone camera." data-lang-hi="अपने फोन कैमरे का उपयोग करके तुरंत बीमारी का पता लगाएं।">Instant disease detection using your phone camera.</p>
+            <h2 data-lang-en="Community AI Crop Doctor" data-lang-hi="सामुदायिक एआई फसल डॉक्टर">Community AI Crop Doctor
+            </h2>
+            <p data-lang-en="Instant disease detection using your phone camera."
+                data-lang-hi="अपने फोन कैमरे का उपयोग करके तुरंत बीमारी का पता लगाएं।">Instant disease detection using
+                your phone camera.</p>
         </div>
-        
+
         <div class="ai-demo-container">
             <div class="ai-instructions fade-right">
-                <img src="assets/ai_farmer.png" alt="Farmer using AI" style="width: 100%; border-radius: var(--radius-lg); margin-bottom: 30px; box-shadow: var(--shadow-soft); height: 250px; object-fit: cover;">
+                <img src="assets/ai_farmer.png" alt="Farmer using AI"
+                    style="width: 100%; border-radius: var(--radius-lg); margin-bottom: 30px; box-shadow: var(--shadow-soft); height: 250px; object-fit: cover;">
                 <div class="ai-step hover-scale">
                     <div class="ai-icon"><i class="fa-solid fa-mobile-screen"></i></div>
                     <div>
                         <h4 data-lang-en="1. Snap a Photo" data-lang-hi="1. एक तस्वीर लें">1. Snap a Photo</h4>
-                        <p data-lang-en="Focus on the damaged leaves." data-lang-hi="क्षतिग्रस्त पत्तियों पर ध्यान दें।">Focus on the damaged leaves.</p>
+                        <p data-lang-en="Focus on the damaged leaves."
+                            data-lang-hi="क्षतिग्रस्त पत्तियों पर ध्यान दें।">Focus on the damaged leaves.</p>
                     </div>
                 </div>
                 <div class="ai-step hover-scale">
                     <div class="ai-icon"><i class="fa-solid fa-microchip"></i></div>
                     <div>
                         <h4 data-lang-en="2. AI Analysis" data-lang-hi="2. एआई विश्लेषण">2. AI Analysis</h4>
-                        <p data-lang-en="Scanning 10,000+ diseases instantly." data-lang-hi="तुरंत 10,000+ बीमारियों को स्कैन करना।">Scanning 10,000+ diseases instantly.</p>
+                        <p data-lang-en="Scanning 10,000+ diseases instantly."
+                            data-lang-hi="तुरंत 10,000+ बीमारियों को स्कैन करना।">Scanning 10,000+ diseases instantly.
+                        </p>
                     </div>
                 </div>
                 <div class="ai-step hover-scale">
                     <div class="ai-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
                     <div>
                         <h4 data-lang-en="3. Get Treatment" data-lang-hi="3. उपचार प्राप्त करें">3. Get Treatment</h4>
-                        <p data-lang-en="Receive precise organic solutions." data-lang-hi="सटीक जैविक समाधान प्राप्त करें।">Receive precise organic solutions.</p>
+                        <p data-lang-en="Receive precise organic solutions."
+                            data-lang-hi="सटीक जैविक समाधान प्राप्त करें।">Receive precise organic solutions.</p>
                     </div>
                 </div>
             </div>
-            
+
             <div class="ai-simulator fade-left hover-glow">
                 <div class="simulator-screen" id="sim-screen">
                     <div class="upload-state" id="upload-state">
                         <i class="fa-solid fa-cloud-arrow-up pulse-icon"></i>
-                        <h3 data-lang-en="Upload Leaf Image" data-lang-hi="पत्ती की छवि अपलोड करें">Upload Leaf Image</h3>
+                        <h3 data-lang-en="Upload Leaf Image" data-lang-hi="पत्ती की छवि अपलोड करें">Upload Leaf Image
+                        </h3>
                         <input type="file" id="leaf-image-upload" accept="image/*" style="display:none;">
-                        <button class="btn btn-secondary" id="choose-img-btn" data-lang-en="Choose Image" data-lang-hi="छवि चुनें">Choose Image</button>
+                        <button class="btn btn-secondary" id="choose-img-btn" data-lang-en="Choose Image"
+                            data-lang-hi="छवि चुनें">Choose Image</button>
                         <div id="image-preview-container" style="display:none; margin-top: 15px;">
-                            <img id="image-preview" src="" alt="Preview" style="max-width: 100%; max-height: 150px; border-radius: 8px;">
+                            <img id="image-preview" src="" alt="Preview"
+                                style="max-width: 100%; max-height: 150px; border-radius: 8px;">
                         </div>
-                        <button class="btn btn-primary btn-glow" id="sim-btn" data-lang-en="Analyze with AI" data-lang-hi="एआई के साथ विश्लेषण करें" style="margin-top: 15px; display: none;">Analyze with AI</button>
+                        <button class="btn btn-primary btn-glow" id="sim-btn" data-lang-en="Analyze with AI"
+                            data-lang-hi="एआई के साथ विश्लेषण करें" style="margin-top: 15px; display: none;">Analyze
+                            with AI</button>
                     </div>
-                    
+
                     <div class="loading-state" id="loading-state" style="display:none;">
                         <div class="scanner-line"></div>
-                        <img id="loading-image-preview" src="" alt="Scanning" style="max-width: 100%; max-height: 150px; border-radius: 8px; margin-bottom: 15px; opacity: 0.7;">
-                        <h3 class="pulse" data-lang-en="Scanning with AI..." data-lang-hi="एआई के साथ स्कैन कर रहा है...">Scanning with AI...</h3>
+                        <img id="loading-image-preview" src="" alt="Scanning"
+                            style="max-width: 100%; max-height: 150px; border-radius: 8px; margin-bottom: 15px; opacity: 0.7;">
+                        <h3 class="pulse" data-lang-en="Scanning with AI..."
+                            data-lang-hi="एआई के साथ स्कैन कर रहा है...">Scanning with AI...</h3>
                     </div>
-                    
+
                     <div class="result-state" id="result-state" style="display:none;">
+                        <!-- Status Badge -->
                         <div class="result-badge error pop-in" id="result-badge">
-                            <i class="fa-solid fa-triangle-exclamation"></i> <span id="result-title" data-lang-en="Blight Detected" data-lang-hi="ब्लाइट का पता चला">Blight Detected</span>
+                            <i class="fa-solid fa-triangle-exclamation" id="result-badge-icon"></i>
+                            <span id="result-title">Disease Detected</span>
                         </div>
-                        <h3 id="disease-name" data-lang-en="Early Blight" data-lang-hi="अर्ली ब्लाइट">Early Blight</h3>
-                        <div class="treatment-box">
-                            <strong data-lang-en="Probability:" data-lang-hi="संभावना:">Probability:</strong>
-                            <p id="disease-probability">95%</p>
+
+                        <!-- Plant ID Card -->
+                        <div class="diag-card" id="plant-id-card">
+                            <div class="diag-card-header">
+                                <i class="fa-solid fa-seedling"></i>
+                                <span>Plant Identified</span>
+                            </div>
+                            <p class="diag-plant-name" id="plant-name">Tomato</p>
+                            <p class="diag-subtitle" id="plant-scientific">Solanum lycopersicum</p>
                         </div>
-                        <button class="btn btn-secondary" id="sim-reset" data-lang-en="Scan Again" data-lang-hi="फिर से स्कैन करें" style="margin-top: 15px;">Scan Again</button>
+
+                        <!-- Disease Card -->
+                        <div class="diag-card" id="disease-card">
+                            <div class="diag-card-header">
+                                <i class="fa-solid fa-virus"></i>
+                                <span>Diagnosis</span>
+                            </div>
+                            <p class="diag-disease-name" id="disease-name">Early Blight</p>
+                            <div class="confidence-bar-wrap">
+                                <div class="confidence-bar-track">
+                                    <div class="confidence-bar-fill" id="conf-bar" style="width: 95%;"></div>
+                                </div>
+                                <span class="confidence-label" id="disease-probability">95%</span>
+                            </div>
+                        </div>
+
+                        <!-- Treatment Card -->
+                        <div class="diag-card treatment-card" id="treatment-card">
+                            <div class="diag-card-header">
+                                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                                <span>Recommended Treatment</span>
+                            </div>
+                            <p class="diag-solution" id="disease-solution">Apply copper-based fungicide. Remove and
+                                destroy infected leaves. Avoid overhead watering.</p>
+                        </div>
+
+                        <button class="btn btn-primary btn-glow" id="sim-reset" style="margin-top: 12px; width: 100%;">
+                            <i class="fa-solid fa-rotate-left"></i> Scan Again
+                        </button>
                     </div>
                 </div>
             </div>
@@ -151,10 +257,13 @@
     <!-- Smart Soil & Fertilizer Calculator -->
     <section class="section soil-tool" id="soil-calc">
         <div class="section-header fade-up">
-            <h2 data-lang-en="Smart Fertilizer Calculator" data-lang-hi="स्मार्ट उर्वरक कैलकुलेटर">Smart Fertilizer Calculator</h2>
-            <p data-lang-en="Stop wasting money on excess chemicals. Know exactly what your soil needs." data-lang-hi="अतिरिक्त रसायनों पर पैसा बर्बाद करना बंद करें। जानें कि आपकी मिट्टी को क्या चाहिए।">Stop wasting money on excess chemicals. Know exactly what your soil needs.</p>
+            <h2 data-lang-en="Smart Fertilizer Calculator" data-lang-hi="स्मार्ट उर्वरक कैलकुलेटर">Smart Fertilizer
+                Calculator</h2>
+            <p data-lang-en="Stop wasting money on excess chemicals. Know exactly what your soil needs."
+                data-lang-hi="अतिरिक्त रसायनों पर पैसा बर्बाद करना बंद करें। जानें कि आपकी मिट्टी को क्या चाहिए।">Stop
+                wasting money on excess chemicals. Know exactly what your soil needs.</p>
         </div>
-        
+
         <div class="soil-container fade-up hover-shadow">
             <div class="soil-form">
                 <div class="form-group">
@@ -169,16 +278,20 @@
                     <label data-lang-en="Land Area (Acres)" data-lang-hi="भूमि क्षेत्र (एकड़)">Land Area (Acres)</label>
                     <input type="number" id="land-area" value="1" min="1">
                 </div>
-                <button class="btn btn-primary btn-block" id="calc-btn" data-lang-en="Calculate NPK" data-lang-hi="NPK की गणना करें">Calculate NPK</button>
+                <button class="btn btn-primary btn-block" id="calc-btn" data-lang-en="Calculate NPK"
+                    data-lang-hi="NPK की गणना करें">Calculate NPK</button>
             </div>
-            
+
             <div class="soil-result" id="soil-result">
                 <i class="fa-solid fa-flask result-icon"></i>
                 <h3 data-lang-en="Required Fertilizers" data-lang-hi="आवश्यक उर्वरक">Required Fertilizers</h3>
                 <div class="npk-grid">
-                    <div class="npk-box"><strong id="n-val">50</strong><span data-lang-en="kg Nitrogen" data-lang-hi="किलो नाइट्रोजन">kg Nitrogen</span></div>
-                    <div class="npk-box"><strong id="p-val">25</strong><span data-lang-en="kg Phosphorus" data-lang-hi="किलो फास्फोरस">kg Phosphorus</span></div>
-                    <div class="npk-box"><strong id="k-val">20</strong><span data-lang-en="kg Potassium" data-lang-hi="किलो पोटेशियम">kg Potassium</span></div>
+                    <div class="npk-box"><strong id="n-val">50</strong><span data-lang-en="kg Nitrogen"
+                            data-lang-hi="किलो नाइट्रोजन">kg Nitrogen</span></div>
+                    <div class="npk-box"><strong id="p-val">25</strong><span data-lang-en="kg Phosphorus"
+                            data-lang-hi="किलो फास्फोरस">kg Phosphorus</span></div>
+                    <div class="npk-box"><strong id="k-val">20</strong><span data-lang-en="kg Potassium"
+                            data-lang-hi="किलो पोटेशियम">kg Potassium</span></div>
                 </div>
             </div>
         </div>
@@ -188,10 +301,14 @@
     <section class="section rentals" id="rentals">
         <div class="section-header fade-up">
             <h2 data-lang-en="Equipment Rentals" data-lang-hi="उपकरण किराया">Equipment Rentals</h2>
-            <p data-lang-en="Rent heavy machinery from local farmers by the hour." data-lang-hi="घंटे के हिसाब से स्थानीय किसानों से भारी मशीनरी किराए पर लें।">Rent heavy machinery from local farmers by the hour.</p>
-            <button class="btn btn-primary btn-glow" id="open-list-modal" style="margin-top: 25px;"><i class="fa-solid fa-plus"></i> <span data-lang-en="List Your Vehicle" data-lang-hi="अपना वाहन सूचीबद्ध करें">List Your Vehicle</span></button>
+            <p data-lang-en="Rent heavy machinery from local farmers by the hour."
+                data-lang-hi="घंटे के हिसाब से स्थानीय किसानों से भारी मशीनरी किराए पर लें।">Rent heavy machinery from
+                local farmers by the hour.</p>
+            <button class="btn btn-primary btn-glow" id="open-list-modal" style="margin-top: 25px;"><i
+                    class="fa-solid fa-plus"></i> <span data-lang-en="List Your Vehicle"
+                    data-lang-hi="अपना वाहन सूचीबद्ध करें">List Your Vehicle</span></button>
         </div>
-        
+
         <div class="grid card-grid" id="rentals-grid">
             <!-- Rental cards will be dynamically injected here by JavaScript -->
         </div>
@@ -201,15 +318,19 @@
     <section class="section mandi-search" id="mandi-search">
         <div class="section-header fade-up">
             <h2 data-lang-en="Live Market Prices" data-lang-hi="लाइव बाजार की कीमतें">Live Market Prices</h2>
-            <p data-lang-en="Search for any crop to see real-time wholesale prices across India." data-lang-hi="पूरे भारत में वास्तविक समय की थोक कीमतों को देखने के लिए किसी भी फसल की खोज करें।">Search for any crop to see real-time wholesale prices across India.</p>
+            <p data-lang-en="Search for any crop to see real-time wholesale prices across India."
+                data-lang-hi="पूरे भारत में वास्तविक समय की थोक कीमतों को देखने के लिए किसी भी फसल की खोज करें।">Search
+                for any crop to see real-time wholesale prices across India.</p>
         </div>
-        
+
         <div class="search-container fade-up hover-shadow">
             <div class="search-box">
                 <input type="text" id="crop-search-input" placeholder="Enter crop name (e.g., Onion)...">
-                <button class="btn btn-primary btn-glow" id="crop-search-btn"><i class="fa-solid fa-magnifying-glass"></i> <span data-lang-en="Search" data-lang-hi="खोज">Search</span></button>
+                <button class="btn btn-primary btn-glow" id="crop-search-btn"><i
+                        class="fa-solid fa-magnifying-glass"></i> <span data-lang-en="Search"
+                        data-lang-hi="खोज">Search</span></button>
             </div>
-            
+
             <div id="mandi-results-container" class="mandi-results grid" style="margin-top: 30px;">
                 <!-- Results will be injected here -->
             </div>
@@ -220,10 +341,14 @@
     <section class="section marketplace" id="marketplace">
         <div class="section-header fade-up">
             <h2 data-lang-en="Direct Farmer Marketplace" data-lang-hi="सीधा किसान बाज़ार">Direct Farmer Marketplace</h2>
-            <p data-lang-en="Zero Mediators. Sell directly to bulk buyers." data-lang-hi="शून्य मध्यस्थ। सीधे थोक खरीदारों को बेचें।">Zero Mediators. Sell directly to bulk buyers.</p>
-            <button class="btn btn-primary btn-glow" id="open-market-modal" style="margin-top: 25px;"><i class="fa-solid fa-plus"></i> <span data-lang-en="Sell Your Crop" data-lang-hi="अपनी फसल बेचें">Sell Your Crop</span></button>
+            <p data-lang-en="Zero Mediators. Sell directly to bulk buyers."
+                data-lang-hi="शून्य मध्यस्थ। सीधे थोक खरीदारों को बेचें।">Zero Mediators. Sell directly to bulk buyers.
+            </p>
+            <button class="btn btn-primary btn-glow" id="open-market-modal" style="margin-top: 25px;"><i
+                    class="fa-solid fa-plus"></i> <span data-lang-en="Sell Your Crop" data-lang-hi="अपनी फसल बेचें">Sell
+                    Your Crop</span></button>
         </div>
-        
+
         <div class="grid card-grid" id="market-grid">
             <!-- Market cards will be dynamically injected here by JavaScript -->
         </div>
@@ -232,33 +357,137 @@
     <!-- Government Schemes Section -->
     <section class="section schemes" id="schemes">
         <div class="section-header fade-up">
-            <h2 data-lang-en="Government Schemes & Subsidies" data-lang-hi="सरकारी योजनाएं और सब्सिडी">Government Schemes & Subsidies</h2>
-            <p data-lang-en="Discover benefits you are eligible for." data-lang-hi="उन लाभों की खोज करें जिनके आप पात्र हैं।">Discover benefits you are eligible for.</p>
+            <h2 data-lang-en="Government Schemes & Subsidies" data-lang-hi="सरकारी योजनाएं और सब्सिडी">Government
+                Schemes & Subsidies</h2>
+            <p data-lang-en="Discover benefits you are eligible for."
+                data-lang-hi="उन लाभों की खोज करें जिनके आप पात्र हैं।">Discover benefits you are eligible for.</p>
         </div>
-        
+
         <div class="grid card-grid">
             <div class="scheme-card fade-up hover-scale-slight">
                 <div class="scheme-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
                 <h3 data-lang-en="PM-KISAN" data-lang-hi="पीएम-किसान">PM-KISAN</h3>
-                <p data-lang-en="Income support of ₹6,000 per year for farmer families." data-lang-hi="किसान परिवारों के लिए प्रति वर्ष ₹6,000 की आय सहायता।">Income support of ₹6,000 per year for farmer families.</p>
-                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Check Eligibility" data-lang-hi="पात्रता जांचें">Check Eligibility</a>
+                <p data-lang-en="Income support of ₹6,000 per year for farmer families."
+                    data-lang-hi="किसान परिवारों के लिए प्रति वर्ष ₹6,000 की आय सहायता।">Income support of ₹6,000 per
+                    year for farmer families.</p>
+                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Check Eligibility"
+                    data-lang-hi="पात्रता जांचें">Check Eligibility</a>
             </div>
-            
+
             <div class="scheme-card fade-up hover-scale-slight" style="animation-delay: 0.1s;">
                 <div class="scheme-icon"><i class="fa-solid fa-shield-halved"></i></div>
                 <h3 data-lang-en="PMFBY" data-lang-hi="पीएमएफबीवाई">PMFBY</h3>
-                <p data-lang-en="Comprehensive crop insurance against natural calamities." data-lang-hi="प्राकृतिक आपदाओं के खिलाफ व्यापक फसल बीमा।">Comprehensive crop insurance against natural calamities.</p>
-                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Apply Now" data-lang-hi="अभी आवेदन करें">Apply Now</a>
+                <p data-lang-en="Comprehensive crop insurance against natural calamities."
+                    data-lang-hi="प्राकृतिक आपदाओं के खिलाफ व्यापक फसल बीमा।">Comprehensive crop insurance against
+                    natural calamities.</p>
+                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Apply Now"
+                    data-lang-hi="अभी आवेदन करें">Apply Now</a>
             </div>
-            
+
             <div class="scheme-card fade-up hover-scale-slight" style="animation-delay: 0.2s;">
                 <div class="scheme-icon"><i class="fa-solid fa-credit-card"></i></div>
                 <h3 data-lang-en="Kisan Credit Card" data-lang-hi="किसान क्रेडिट कार्ड">Kisan Credit Card</h3>
-                <p data-lang-en="Access to institutional credit for agricultural needs." data-lang-hi="कृषि आवश्यकताओं के लिए संस्थागत ऋण तक पहुंच।">Access to institutional credit for agricultural needs.</p>
-                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Apply Now" data-lang-hi="अभी आवेदन करें">Apply Now</a>
+                <p data-lang-en="Access to institutional credit for agricultural needs."
+                    data-lang-hi="कृषि आवश्यकताओं के लिए संस्थागत ऋण तक पहुंच।">Access to institutional credit for
+                    agricultural needs.</p>
+                <a href="#" class="btn btn-secondary btn-block" data-lang-en="Apply Now"
+                    data-lang-hi="अभी आवेदन करें">Apply Now</a>
             </div>
         </div>
     </section>
+
+    <!-- ===== AUTH MODAL (Login / Register) ===== -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-card auth-modal-card">
+            <!-- Close -->
+            <button type="button" class="close-modal" id="close-auth-modal"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Branding -->
+            <div class="auth-brand">
+                <i class="fa-solid fa-seedling"></i>
+                <span>AgriMind</span>
+            </div>
+            <p class="auth-tagline">Your Smart Farming Companion</p>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" data-tab="login">Login</button>
+                <button class="auth-tab" id="tab-register" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="login-form" novalidate>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email Address" required autocomplete="email">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required
+                        autocomplete="current-password">
+                    <button type="button" class="toggle-password" data-target="login-password"><i
+                            class="fa-solid fa-eye"></i></button>
+                </div>
+                <p class="auth-error" id="login-error"></p>
+                <button type="submit" class="btn btn-primary btn-block auth-submit-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login to AgriMind
+                </button>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('register'); return false;">Register here</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="register-form" style="display:none;" novalidate>
+                <!-- Profile Photo Picker -->
+                <div class="reg-photo-wrap">
+                    <div class="reg-photo-preview" id="reg-photo-preview">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="reg-photo-info">
+                        <label class="btn btn-secondary" for="reg-photo"
+                            style="padding:10px 18px; font-size:0.9rem; cursor:pointer;">
+                            <i class="fa-solid fa-camera"></i> Upload Photo
+                        </label>
+                        <input type="file" id="reg-photo" accept="image/*" style="display:none;">
+                        <p style="font-size:0.8rem; color:var(--text-light); margin-top:6px;">Optional · JPG, PNG</p>
+                    </div>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="reg-name" placeholder="Full Name" required autocomplete="name">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="reg-email" placeholder="Email Address" required autocomplete="email">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="reg-phone" placeholder="Mobile Number" maxlength="10" inputmode="numeric">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-password" placeholder="Create Password (min 6 chars)"
+                        autocomplete="new-password">
+                    <button type="button" class="toggle-password" data-target="reg-password"><i
+                            class="fa-solid fa-eye"></i></button>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-confirm" placeholder="Confirm Password" autocomplete="new-password">
+                    <button type="button" class="toggle-password" data-target="reg-confirm"><i
+                            class="fa-solid fa-eye"></i></button>
+                </div>
+                <div class="auth-checkbox-group">
+                    <input type="checkbox" id="reg-terms">
+                    <label for="reg-terms">I agree to the <a href="#">Terms &amp; Conditions</a></label>
+                </div>
+                <p class="auth-error" id="reg-error"></p>
+                <button type="submit" class="btn btn-primary btn-block auth-submit-btn">
+                    <i class="fa-solid fa-seedling"></i> Create My Account
+                </button>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login'); return false;">Login here</a></p>
+            </form>
+        </div>
+    </div>
 
     <!-- List Vehicle Modal -->
     <div class="modal-overlay" id="list-vehicle-modal">
@@ -296,9 +525,11 @@
                 </div>
                 <div class="form-group">
                     <label data-lang-en="Equipment Photo" data-lang-hi="उपकरण फोटो">Equipment Photo</label>
-                    <input type="file" id="veh-photo" accept="image/*" required style="padding: 12px; background: transparent; border: 2px dashed #e2e8f0;">
+                    <input type="file" id="veh-photo" accept="image/*"
+                        style="padding: 12px; background: transparent; border: 2px dashed #e2e8f0;">
                 </div>
-                <button type="submit" class="btn btn-primary btn-block" data-lang-en="Add Listing" data-lang-hi="सूचीकरण जोड़ें" style="margin-top: 10px;">Add Listing</button>
+                <button type="submit" class="btn btn-primary btn-block" data-lang-en="Add Listing"
+                    data-lang-hi="सूचीकरण जोड़ें" style="margin-top: 10px;">Add Listing</button>
             </form>
         </div>
     </div>
@@ -308,7 +539,8 @@
         <div class="modal-card">
             <div class="modal-header">
                 <h3 data-lang-en="Sell Your Crop" data-lang-hi="अपनी फसल बेचें">Sell Your Crop</h3>
-                <button type="button" class="close-modal" id="close-market-modal"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="close-modal" id="close-market-modal"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="list-market-form" class="modal-form">
                 <div class="form-group">
@@ -337,9 +569,11 @@
                 </div>
                 <div class="form-group">
                     <label data-lang-en="Crop Photo" data-lang-hi="फसल फोटो">Crop Photo</label>
-                    <input type="file" id="crop-photo" accept="image/*" required style="padding: 12px; background: transparent; border: 2px dashed #e2e8f0;">
+                    <input type="file" id="crop-photo" accept="image/*"
+                        style="padding: 12px; background: transparent; border: 2px dashed #e2e8f0;">
                 </div>
-                <button type="submit" class="btn btn-primary btn-block" data-lang-en="Add Crop Listing" data-lang-hi="फसल सूची जोड़ें" style="margin-top: 10px;">Add Crop Listing</button>
+                <button type="submit" class="btn btn-primary btn-block" data-lang-en="Add Crop Listing"
+                    data-lang-hi="फसल सूची जोड़ें" style="margin-top: 10px;">Add Crop Listing</button>
             </form>
         </div>
     </div>
@@ -352,8 +586,81 @@
             </div>
             <p id="booking-details" style="margin-bottom: 25px; color: var(--text-light); font-size: 1.1rem;"></p>
             <div style="display: flex; gap: 15px; justify-content: center;">
-                <button class="btn btn-secondary" id="cancel-booking" data-lang-en="Cancel" data-lang-hi="रद्द करें">Cancel</button>
-                <button class="btn btn-primary btn-glow" id="confirm-booking" data-lang-en="Confirm" data-lang-hi="पुष्टि करें">Confirm</button>
+                <button class="btn btn-secondary" id="cancel-booking" data-lang-en="Cancel"
+                    data-lang-hi="रद्द करें">Cancel</button>
+                <button class="btn btn-primary btn-glow" id="confirm-booking" data-lang-en="Confirm"
+                    data-lang-hi="पुष्टि करें">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MY PROFILE MODAL ===== -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal-card profile-modal-card">
+            <div class="modal-header">
+                <h3 data-lang-en="My Farming Profile" data-lang-hi="मेरी कृषि प्रोफ़ाइल">My Farming Profile</h3>
+                <button type="button" class="close-modal" id="close-profile-modal"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="info">Account Info</button>
+                <button class="profile-tab" data-tab="listings">My Equipment</button>
+                <button class="profile-tab" data-tab="crops">My Crops</button>
+            </div>
+
+            <div class="profile-tab-content active" id="profile-info">
+                <div class="modal-profile-photo-wrap">
+                    <div class="modal-profile-photo" id="modal-profile-photo">U</div>
+                    <div class="modal-photo-actions">
+                        <h3>Your Profile Photo</h3>
+                        <p>This is how other farmers will see you.</p>
+                        <label class="btn btn-secondary" for="modal-photo-input">
+                            <i class="fa-solid fa-camera"></i> Change Photo
+                        </label>
+                        <input type="file" id="modal-photo-input" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="profile-detail-grid">
+                    <div class="detail-item">
+                        <label>Full Name</label>
+                        <p id="info-name">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Email Address</label>
+                        <p id="info-email">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Phone Number</label>
+                        <p id="info-phone">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Member Since</label>
+                        <p id="info-since">-</p>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" id="change-pw-btn"><i class="fa-solid fa-key"></i> Change
+                        Password</button>
+                    <button class="btn btn-primary" id="profile-logout-btn"
+                        style="background: #ef4444; border: none; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-tab-content" id="profile-listings">
+                <div class="my-listings-list" id="my-vehicles-list">
+                    <!-- User's vehicles will be injected here -->
+                    <p class="empty-msg">You haven't listed any equipment yet.</p>
+                </div>
+            </div>
+
+            <div class="profile-tab-content" id="profile-crops">
+                <div class="my-listings-list" id="my-crops-list">
+                    <!-- User's crops will be injected here -->
+                    <p class="empty-msg">You haven't listed any crops yet.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -363,14 +670,17 @@
         <div class="footer-container">
             <div class="footer-brand fade-up">
                 <h2><i class="fa-solid fa-seedling"></i> AgriMind AI</h2>
-                <p data-lang-en="Empowering the backbone of India." data-lang-hi="भारत की रीढ़ को सशक्त बनाना।">Empowering the backbone of India.</p>
+                <p data-lang-en="Empowering the backbone of India." data-lang-hi="भारत की रीढ़ को सशक्त बनाना।">
+                    Empowering the backbone of India.</p>
             </div>
             <div class="footer-links fade-up" style="animation-delay: 0.1s;">
                 <h4 data-lang-en="Quick Links" data-lang-hi="त्वरित लिंक">Quick Links</h4>
                 <ul>
                     <li><a href="#ai-doctor" data-lang-en="AI Doctor" data-lang-hi="एआई डॉक्टर">AI Doctor</a></li>
-                    <li><a href="#rentals" data-lang-en="Equipment Rentals" data-lang-hi="उपकरण किराया">Equipment Rentals</a></li>
-                    <li><a href="#schemes" data-lang-en="Govt Schemes" data-lang-hi="सरकारी योजनाएं">Govt Schemes</a></li>
+                    <li><a href="#rentals" data-lang-en="Equipment Rentals" data-lang-hi="उपकरण किराया">Equipment
+                            Rentals</a></li>
+                    <li><a href="#schemes" data-lang-en="Govt Schemes" data-lang-hi="सरकारी योजनाएं">Govt Schemes</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -379,7 +689,52 @@
         </div>
     </footer>
 
-    <!-- Scripts -->
+    <!-- ===== AI CHATBOT WIDGET ===== -->
+    <div class="chatbot-fab" id="chatbot-fab" title="Chat with AgriBot">
+        <i class="fa-solid fa-robot chatbot-fab-icon"></i>
+        <span class="chatbot-fab-label">AgriBot</span>
+        <span class="chatbot-fab-ping"></span>
+    </div>
+
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p class="chatbot-name">AgriBot AI</p>
+                    <p class="chatbot-status"><span class="status-dot"></span> Online</p>
+                </div>
+            </div>
+            <button class="chatbot-close-btn" id="chatbot-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbot-messages">
+            <!-- Messages injected by JS -->
+        </div>
+
+        <div class="chatbot-suggestions" id="chatbot-suggestions">
+            <button class="suggestion-chip">🌾 Best crops for summer?</button>
+            <button class="suggestion-chip">💧 Irrigation tips</button>
+            <button class="suggestion-chip">🪲 Pest control</button>
+            <button class="suggestion-chip">🌱 Soil health</button>
+        </div>
+
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Ask anything about farming..." autocomplete="off">
+            <button class="chatbot-send-btn" id="chatbot-send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Backend Config -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="auth.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

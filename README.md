@@ -15,25 +15,26 @@ AgriMind AI is a comprehensive, data-driven agricultural ecosystem designed to e
 
 ## 🚀 Getting Started
 
-Since AgriMind AI is built with a focus on simplicity and offline-first capabilities using native web technologies (HTML, CSS, JavaScript) and `localStorage`, no complex backend setup is required.
+AgriMind AI is a modern web application leveraging Firebase for a seamless cloud-synced experience.
 
 1.  Clone or download this repository.
 2.  Open `index.html` in your modern web browser.
-3.  Allow location permissions when prompted to enable hyper-local features (Weather & Prices).
+3.  Allow location permissions when prompted to enable hyper-local features (Weather & Mandi Prices).
+4.  Register or Login to start listing equipment or crops in the cloud marketplace.
 
 ## 🛠️ Technology Stack
 
 *   **Frontend**: HTML5, CSS3 (Vanilla), JavaScript (ES6+)
-*   **State Management**: Browser `localStorage` for persistent marketplace listings, equipment rentals, and user preferences.
-*   **Design**: Custom modern UI with glassmorphism, dynamic animations, and responsive layouts.
+*   **Database & Auth**: Firebase Firestore & Firebase Authentication for persistent, multi-device cloud synchronization.
+*   **AI Engine**: TensorFlow.js for client-side plant disease analysis.
 *   **Integrations**: 
-    *   PlantNet API (for Crop & Disease Identification)
-    *   Geolocation API (for local weather and mandi prices)
+    *   OpenWeather API (for local weather forecasting)
+    *   Data.gov.in API (for real-time Mandi prices)
     *   WhatsApp Protocol (for direct farmer-buyer contact)
 
 ## 📱 User Experience Focus
 
-The platform is designed to be highly responsive, lightweight, and visually premium, addressing the needs of rural users without compromising on modern web aesthetics. Features include dynamic data tickers, parallax scrolling, micro-animations, and a fully functional offline-capable architecture.
+The platform features a premium glassmorphism UI with smooth animations and responsive layouts. By migrating from local storage to Firebase, AgriMind now ensures that farmers' data is safe, accessible across devices, and synchronized in real-time.
 
 ## 🤝 Contribution
 
